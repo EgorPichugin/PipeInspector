@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PipeInspector · Video review</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/" aria-label="PipeInspector home"><span class="logo" aria-hidden="true"></span>PipeInspector</a>
+      <div class="project-tools">
+        <label class="project-label" for="projects">Survey</label>
+        <select id="projects" aria-label="Select a survey"></select>
+        <button id="new-project" class="primary" type="button">New video</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="page-heading">
+      <div>
+        <h1 id="project-name">Video review</h1>
+        <p class="subline" id="summary" aria-live="polite">Loading surveys…</p>
+      </div>
+      <a id="export" class="button secondary" download="pipe-inspection.csv" hidden>Download CSV</a>
+    </header>
+    <p id="notice" role="status" hidden></p>
+    <section id="job" class="job" aria-live="polite" hidden>
+      <strong id="job-title"></strong>
+      <span id="job-message"></span>
+      <progress id="job-progress" max="100"></progress>
+      <button id="retry" class="secondary" type="button" hidden>Retry analysis</button>
+    </section>
+    <div class="review" id="workspace" hidden>
+      <section class="card findings" aria-labelledby="findings-title">
+        <header class="card-heading">
+          <h2 id="findings-title">Findings</h2>
+          <select id="filter" aria-label="Filter by review status">
+            <option value="all">All statuses</option><option value="pending">Pending review</option>
+            <option value="confirmed">Confirmed</option><option value="rejected">Rejected</option>
+          </select>
+        </header>
+        <div class="table-scroll">
+          <table><thead><tr><th>Time</th><th>Finding</th><th>Distance</th><th>Status</th></tr></thead>
+          <tbody id="rows"></tbody></table>
+        </div>
+        <p id="empty" class="empty" hidden></p>
+      </section>
+      <aside class="card details" aria-label="Review finding">
+        <header class="inspector-head">
+          <div class="mode-switch" role="group" aria-label="Image source">
+            <button id="frame-tab" type="button" aria-pressed="true">Original frame</button>
+            <button id="video-tab" type="button" aria-pressed="false">Video</button>
+          </div>
+          <span id="media-time" class="time-code"></span>
+        </header>
+        <div id="frame-pane">
+          <div class="viewer">
+            <div id="image-wrap"><img id="still" alt="Original inspection frame" hidden><span id="box" hidden></span></div>
+            <span id="placeholder">Select a finding or open the video</span>
+          </div>
+          <div class="media-actions">
+            <label class="box-toggle"><input id="bbox-toggle" type="checkbox"> Show YOLO box</label>
+            <a id="full-frame" class="link" target="_blank" rel="noopener" hidden>Open JPG</a>
+            <button type="button" class="link" id="jump">Jump to time in video</button>
+          </div>
+        </div>
+        <div id="video-pane" hidden>
+          <video id="video" controls playsinline preload="metadata"></video>
+          <div class="media-actions">
+            <button id="manual" class="secondary" type="button">Add a finding here</button>
+          </div>
+        </div>
+        <form id="review-form" hidden>
+          <header class="decision-head"><h2 id="finding-title">Review finding</h2><span id="decision-badge"></span></header>
+          <p id="scores" class="subline"></p>
+          <label for="distance">Odometer reading (m)</label>
+          <input id="distance" type="text" inputmode="decimal" placeholder="e.g. 4.07" autocomplete="off">
+          <label for="comment">Comment</label>
+          <textarea id="comment" rows="2" maxlength="2000" placeholder="What is visible in this frame?"></textarea>
+          <div class="decision-actions">
+            <button id="confirm" class="primary" type="submit" value="confirmed">Confirm</button>
+            <button id="reject" class="secondary" type="submit" value="rejected">Reject</button>
+            <button class="link" type="submit" value="keep">Save changes</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+    <section id="welcome" class="card welcome" hidden><h2>Start an inspection</h2><p>Upload an MP4 to review displaced joints with ResNet and YOLO.</p><button id="welcome-project" class="primary">Select video</button></section>
+  </main>
+  <dialog id="upload-dialog">
+    <form id="upload-form">
+      <div class="dialog-title"><h2>New inspection</h2><button type="button" class="close" aria-label="Close">×</button></div>
+      <p class="hint" id="runtime-msg" hidden></p>
+      <label for="file">Inspection video (MP4)</label><input type="file" id="file" name="video" accept=".mp4,video/mp4" required>
+      <label for="name">Survey name</label><input id="name" name="name" maxlength="120" placeholder="e.g. Lateral 3" required>
+      <details><summary>Detection settings</summary>
+        <div class="split">
+          <label>ResNet threshold<input name="resnet_threshold" type="number" step="0.01" min="0.01" max="0.99" value="0.30" required></label>
+          <label>YOLO threshold<input name="yolo_threshold" type="number" step="0.01" min="0.01" max="0.99" value="0.25" required></label>
+        </div>
+        <label for="masks">Mask on-screen text</label>
+        <input id="masks" name="masks" value="[]" spellcheck="false" aria-describedby="mask-help">
+        <p id="mask-help" class="hint">Enter pixel rectangles as [x, y, width, height], measured from the top left. For example, [[0,0,180,70]] masks a 180 × 70 area. Leave [] to analyze the entire frame.</p>
+      </details>
+      <p id="upload-error" class="error-msg" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="secondary close">Cancel</button><button class="primary" id="start" type="submit">Start analysis</button></div>
+    </form>
+  </dialog>
+  <dialog id="manual-dialog">
+    <form id="manual-form">
+      <div class="dialog-title"><h2>Manual finding</h2><button type="button" class="close" aria-label="Close">×</button></div>
+      <p class="subline" id="manual-time"></p>
+      <label for="manual-distance">Distance (m)</label><input type="text" id="manual-distance" inputmode="decimal" placeholder="Optional">
+      <label for="manual-comment">Comment</label><textarea id="manual-comment" maxlength="2000" rows="3"></textarea>
+      <p id="manual-error" class="error-msg" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="secondary close">Cancel</button><button type="submit" class="primary" id="manual-save">Add</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

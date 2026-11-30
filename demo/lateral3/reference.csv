@@ -1,0 +1,12 @@
+type,code,start_m,end_m,start_s,end_s,grade,kind,photo_page
+displaced_joint,JDM,0.00,0.00,0.46,0.46,3,point,21
+roots,RFJ,0.00,0.00,0.46,0.46,1-2,point,21
+roots,RMJ,0.38,0.38,10.46,10.46,5,point,22
+structural_damage,FCJ,0.38,0.38,10.46,10.46,3,point,22
+displaced_joint,JDM,2.20,2.20,34.46,34.46,3,point,22
+displaced_joint,JDM,4.07,4.07,52.46,52.46,3,point,22
+displaced_joint,JDM,4.98,4.98,66.46,66.46,3,point,22
+displaced_joint,JDM,5.93,5.93,74.46,74.46,3,point,22
+displaced_joint,JDM,6.76,6.76,84.46,84.46,3,point,23
+deposits,DES S01/F01,0.00,9.04,0.46,111.46,3,interval,21/23
+line_deviation,LR,8.63,8.63,101.50,101.50,1-2,manual,23

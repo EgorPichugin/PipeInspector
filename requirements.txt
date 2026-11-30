@@ -1,0 +1,8 @@
+numpy>=1.26,<3
+opencv-python-headless>=4.10,<5
+onnxruntime>=1.18,<2
+Pillow>=10
+torch>=2.4,<3
+torchvision>=0.19,<1
+requests>=2.31,<3
+fsspec[http]>=2024.6

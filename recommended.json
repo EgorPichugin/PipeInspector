@@ -1,0 +1,9 @@
+{
+  "models": [
+    "resnet_tiles",
+    "yolo11s_tiles",
+    "rtdetr"
+  ],
+  "fusion": "deposit_specialist",
+  "threshold": 0.05
+}

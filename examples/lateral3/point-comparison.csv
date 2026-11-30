@@ -1,0 +1,10 @@
+type,code,reference_m,reference_s,candidate_id,candidate_s,delta_s
+displaced_joint,JDM,0.00,0.46,event_0002,2.0,1.54
+roots,RFJ,0.00,0.46,event_0003,3.0,2.54
+roots,RMJ,0.38,10.46,event_0006,12.5,2.04
+structural_damage,FCJ,0.38,10.46,event_0005,9.0,-1.46
+displaced_joint,JDM,2.20,34.46,event_0012,36.5,2.04
+displaced_joint,JDM,4.07,52.46,event_0015,52.5,0.04
+displaced_joint,JDM,4.98,66.46,event_0019,67.0,0.54
+displaced_joint,JDM,5.93,74.46,event_0020,76.0,1.54
+displaced_joint,JDM,6.76,84.46,event_0021,86.0,1.54
