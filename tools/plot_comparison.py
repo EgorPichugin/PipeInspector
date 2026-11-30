@@ -187,7 +187,7 @@ def workload_figure(references, candidates, matches):
 
 def main():
     references = read_rows(REFERENCE)
-    candidates = read_rows(EXAMPLE / "candidates.csv")
+    candidates = read_rows(EXAMPLE / "run" / "findings.csv")
     matches = match_points(references, candidates)
     with (EXAMPLE / "point-comparison.csv").open("w", encoding="utf-8", newline="") as output:
         writer = csv.DictWriter(output, fieldnames=matches[0].keys())

@@ -1,0 +1,2 @@
+# Preserve the bytes and checksums of the archived inspection outputs.
+examples/lateral3/run/** -text

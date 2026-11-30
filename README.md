@@ -2,15 +2,23 @@
 
 PipeInspector turns a sewer CCTV recording into an illustrated PDF and a CSV of candidate defects. It samples two frames per second, runs three models on CPU, and groups repeated sightings into events. Each event has a timestamp, a defect category and an evidence frame that a reviewer can trace back to the video.
 
-**[Example input video](examples/demo/demo-input.mp4)** · **[Generated inspection report](examples/demo/demo-inspection.pdf)** · **[Engineer comparison](examples/lateral3/README.md)**
+**[Watch the original Lateral 3 video](https://storage.googleapis.com/project-d-328516-surveys/21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4)** · **[Open the 25 pipeline findings](examples/lateral3/run/findings.csv)** · **[Read the engineer’s report](https://storage.googleapis.com/project-d-328516.appspot.com/reports/21ca677d-9015-4ce7-97de-638a8db4545e/75b93b3f-feaa-4bff-aa9e-cec0c257738e-c6a.pdf#page=18)**
 
-[![Synthetic demo showing the saved evidence frame and RT-DETR prediction at 3.5 seconds](examples/demo/demo-poster.jpg)](examples/demo/README.md)
+## Three findings in the original video
 
-In this six-second synthetic clip, RT-DETR flags a root-shaped feature as settled deposits. The saved frame makes the misclassification visible, and the PDF shows exactly what the reviewer would receive. The field results below use a real survey.
+These events come from a saved run on the 114-second Lateral 3 recording. The video links open short sections of Drainify’s original CCTV. The event IDs, peak times and distances are from the [original findings CSV](examples/lateral3/run/findings.csv).
+
+| Watch | Pipeline finding | What the engineer recorded |
+| --- | --- | --- |
+| [00:10–00:13 · roots](https://storage.googleapis.com/project-d-328516-surveys/21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4#t=10,13) | **YOLO11s**, `event_0006`. Peak **12.50 s**, counter **0.38 m**. | Roots at **0.38 m** (RMJ). The reference photograph aligns to **10.46 s**. |
+| [00:54–00:57 · deposits](https://storage.googleapis.com/project-d-328516-surveys/21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4#t=54,57) | **RT-DETR v2**, `event_0017`. One sampled frame at **55.50 s**, counter **4.07 m**. | Settled deposits across **0.00–9.04 m**. This frame falls within that interval. |
+| [01:05–01:08 · displaced joint](https://storage.googleapis.com/project-d-328516-surveys/21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4#t=65,68) | **ResNet-101**, `event_0019`. Peak **67.00 s**, counter **4.98 m**. | Displaced joint at **4.98 m** (JDM). The reference photograph aligns to **66.46 s**. |
+
+One additional root candidate at [01:49](https://storage.googleapis.com/project-d-328516-surveys/21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4#t=108,111) (`event_0025`, peak 109.0 s) had no corresponding engineer observation inside the matching window. It remains a candidate for review.
 
 ## Engineer vs. pipeline on Lateral 3
 
-The engineer recorded a displaced joint at **4.98 m**. The reference photograph aligns to **66.46 s** in the recording. PipeInspector selected **67.00 s** for its joint candidate, a difference of **0.54 s**. The chart shows the same comparison for all nine point observations. A match requires the same defect family and a peak timestamp within **±3 s** of the engineer’s reference frame.
+The chart shows when the model response peaks relative to each of the engineer’s nine point observations. A match requires the same defect family and a peak within **±3 s** of the reference photograph.
 
 ![Point-by-point comparison for six displaced joints, two root observations and one fracture on Lateral 3](examples/lateral3/point-comparison.png)
 
@@ -28,7 +36,7 @@ The pipeline produced **20 point candidates**. Nine matched the reference and el
 
 ## Run it
 
-Use 64-bit Python 3.11 or newer. From the repository root on Windows:
+To reproduce the example, download the [original MP4](https://storage.googleapis.com/project-d-328516-surveys/21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4) and save it as `demo/lateral3/video.mp4`. You can also pass your own MP4 as an argument. Use 64-bit Python 3.11 or newer. From the repository root on Windows:
 
 ```powershell
 py -3 -m venv .venv
@@ -43,8 +51,6 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python main.py
 ```
-
-With no arguments the command analyzes the **included synthetic clip**. Its video and PDF demonstrate the workflow end to end. The engineer comparison above uses a separate, real CCTV survey. [Demo files and findings](examples/demo/README.md)
 
 To analyze your own recording using the environment you just created:
 
@@ -78,7 +84,7 @@ Each run writes a timestamped directory under `results/`, or under the path pass
 | `scores/` and `method.json` | Per-frame model outputs and the configuration used |
 | `reference_check.csv` | Comparison generated when the input matches the known Lateral 3 recording |
 
-`main.py --baseline` runs the earlier two-model configuration. The optional Windows interface (`Start.cmd`) also uses two models and supports reviewing displaced-joint candidates. The three-model report shown here is generated by `main.py`.
+`main.py --baseline` runs the earlier two-model configuration. The optional Windows interface (`Start.cmd`) also uses two models and supports reviewing displaced-joint candidates. The Lateral 3 results above came from the three-model CLI.
 
 ## Model credits and sample sources
 

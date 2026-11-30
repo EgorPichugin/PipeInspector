@@ -4,7 +4,7 @@ The normal inspection command is `python main.py video.mp4` from the repository 
 
 ## Reproduce the three model scores
 
-Supply your own copy of the Lateral 3 survey at `demo/lateral3/video.mp4` before running these commands from the repository root. The score files go into `results/benchmark/`.
+Download the [original Lateral 3 survey video](https://storage.googleapis.com/project-d-328516-surveys/21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4) and save it as `demo/lateral3/video.mp4`. The provider's MP4 has SHA-256 `9c3aafcad51d1059c6d5b2e16bc8ad2e1cf3644e156b8923bf4536b28ae24e7b`. Run the following commands from the repository root. The score files go into `results/benchmark/`.
 
 ```shell
 python bench/resnet_tiles.py --out results/benchmark

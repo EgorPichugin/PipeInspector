@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from engine import DEMO_VIDEO, analyze, is_lateral3, overlay_masks, sample_frames
+from engine import DEMO_VIDEO, LATERAL3_SOURCE_URL, analyze, is_lateral3, overlay_masks, sample_frames
 from inspection_report import populate_distances, write_inspection_report
 
 ROOT = Path(__file__).resolve().parent
@@ -274,7 +274,10 @@ def main():
     parser = argparse.ArgumentParser(
         description="Inspect an MP4 locally and create an illustrated PDF report."
     )
-    parser.add_argument("video", nargs="?", type=Path, default=DEMO)
+    parser.add_argument(
+        "video", nargs="?", type=Path, default=DEMO,
+        help="Input MP4 (default: demo/lateral3/video.mp4, the Drainify survey).",
+    )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--baseline",
@@ -304,6 +307,12 @@ def main():
     args = parser.parse_args()
     video = args.video.resolve()
     if not video.is_file():
+        if video == DEMO:
+            parser.error(
+                "To run the Lateral 3 example, download the original survey from\n"
+                f"{LATERAL3_SOURCE_URL}\nand save it as {DEMO}.\n"
+                "To inspect a different recording, pass its MP4 path."
+            )
         parser.error(f"Video file does not exist: {video}")
     if args.mark_line_deviation is None:
         if args.run is not None:

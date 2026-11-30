@@ -1,0 +1,16 @@
+{
+  "method": "resnet_tiles + yolo11s_tiles + rtdetr   |   порог 0.05",
+  "scope": [
+    "displaced_joint",
+    "roots",
+    "structural_damage",
+    "settled_deposits"
+  ],
+  "models": [
+    "resnet_tiles",
+    "yolo11s_tiles",
+    "rtdetr"
+  ],
+  "fusion": "deposit_specialist",
+  "threshold": 0.05
+}

@@ -1,0 +1,10 @@
+{
+  "samples": 229,
+  "elapsed_s": 95.9,
+  "model_sha256": "1afdfd5b1f39dcd9f927b3ac25662487d3ac2e7fe823d7322b1065a7e887bb3b",
+  "video_sha256": "ff605928bc6081e7124290930b3079b423355d9f3391e6ba0d6996e90eb00c44",
+  "backend": "ONNX Runtime CPU",
+  "masked_demo": true,
+  "csv_sha256": "b96630d151fe4c8e64d1ababfa63622ef4f48cd612690cb4738d36eb9cc9eba7",
+  "input": "RGB 640-square warp, [0,1]"
+}

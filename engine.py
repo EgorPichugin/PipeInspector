@@ -57,7 +57,12 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-DEMO_VIDEO = Path(__file__).resolve().parent / "examples" / "demo" / "demo-input.mp4"
+DEMO_VIDEO = Path(__file__).resolve().parent / "demo" / "lateral3" / "video.mp4"
+LATERAL3_SOURCE_URL = (
+    "https://storage.googleapis.com/project-d-328516-surveys/"
+    "21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/"
+    "e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4"
+)
 # Local benchmark and publisher downloads carry identical frames and timestamps.
 LATERAL3_FILES = {
     5_558_291: "ff605928bc6081e7124290930b3079b423355d9f3391e6ba0d6996e90eb00c44",

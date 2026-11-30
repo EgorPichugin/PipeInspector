@@ -13,7 +13,6 @@ __pycache__/
 *.pth
 *.pt
 *.mp4
-!/examples/demo/demo-input.mp4
 *.zip
 /.ruff_cache/
 /.pytest_cache/

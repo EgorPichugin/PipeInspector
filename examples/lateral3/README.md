@@ -1,8 +1,12 @@
 # Lateral 3 · Engineer comparison
 
+**[Original CCTV video](https://storage.googleapis.com/project-d-328516-surveys/21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4)** · **[Original engineer report (PDF)](https://storage.googleapis.com/project-d-328516.appspot.com/reports/21ca677d-9015-4ce7-97de-638a8db4545e/75b93b3f-feaa-4bff-aa9e-cec0c257738e-c6a.pdf#page=18)** · **[Archived pipeline findings](run/findings.csv)**
+
 The three-model pipeline flagged 25 events over a 114.29-second sewer survey. Twenty were point candidates and five were settled-deposit events. An engineer independently documented the inspection. The model combination and threshold were selected on this recording, so the figures below describe a **single tuned case**.
 
 ## Point observations
+
+Watch the source recording at [10–13 s for the YOLO root candidate](https://storage.googleapis.com/project-d-328516-surveys/21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4#t=10,13), [54–57 s for the RT-DETR deposit candidate](https://storage.googleapis.com/project-d-328516-surveys/21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4#t=54,57), or [65–68 s for the ResNet joint candidate](https://storage.googleapis.com/project-d-328516-surveys/21ca677d-9015-4ce7-97de-638a8db4545e/4468afb5-aaa4-42f4-9353-71f773438f61/e321bcbf-eed6-49a4-9745-c0189e66ae57/transcoded.mp4#t=65,68). The model peaks in those three excerpts occur at 12.5, 55.5 and 67.0 seconds, respectively.
 
 Each reference time comes from locating the engineer’s photograph in the video. Starting with the first reference point, the check selects the nearest unused model peak in the same defect family, within three seconds either way. The repeated roots record at 0.00 m uses the same photograph and counts once.
 
@@ -27,7 +31,9 @@ The engineer also recorded a line deviation at **8.63 m**. This class requires m
 
 ## Trace the figures
 
-- [Candidate events](candidates.csv) — all 25 original event IDs, start/end/peak timestamps, selected model, score, review priority and distance when the video counter could be read.
+- [Original findings](run/findings.csv) and [method](run/method.json) from run `20261128-190850-476117`. The findings file preserves all 25 rows and all original columns, including model boxes, time spans and odometer readings. Its `original_jpeg` paths identify evidence files in the local run.
+- [Per-frame scores](run/scores/) from that same run: tiled ResNet-101, tiled YOLO11s, and full-frame RT-DETR v2. The RT-DETR numeric export and its checksum metadata are included alongside the decoded scores.
+- [Compact event table](candidates.csv) — nine selected columns from those same 25 events.
 - [Point matches](point-comparison.csv) — the reference and candidate time for each of the nine matched points. A positive difference means the model peak occurs later.
 - [Reference measurements](../../demo/lateral3/reference.csv) and [comparison script](../../tools/plot_comparison.py) — inputs and matching rules for both figures. Run `python -m pip install matplotlib`, then `python tools/plot_comparison.py` from the repository root to rebuild the match table and PNGs.
 - [Original survey and engineer’s report](https://drainify.io/) — choose **Residential survey** under **Report use cases**, then open the PDF. Look for item 3, inspection 1. The observations are on pages 18–19 and the survey photographs on pages 21–23.
